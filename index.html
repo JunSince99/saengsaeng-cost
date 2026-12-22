@@ -104,6 +104,14 @@ footer .tel{grid-template-columns:1fr}
 footer .tel strong{order:1;margin-top:6px}
 footer a small{grid-column:1/-1;font-size:16px;color:var(--sub)}
 
+@media(max-width:799px){
+  .total{padding:16px 18px;gap:8px}
+  .total span{flex:none;font-size:16px}
+  .total span small{font-size:14px}
+  output{font-size:31px}
+  output small{font-size:19px}
+  .total .long{font-size:26px}
+}
 @media(min-width:800px){
   .hero{height:430px;background-size:cover;background-position:50% 22%}
   .hero::after{background:linear-gradient(90deg,rgba(50,26,12,.72),rgba(50,26,12,0) 58%)}
