@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 주간보호 한 달 비용 계산기 | 생생어르신복지센터</title>
+<meta name="description" content="2027년 장기요양 수가 기준, 주간보호센터 등급별 한 달 비용">
+<meta property="og:title" content="2027 주간보호 한 달 비용 계산기">
+<meta property="og:description" content="2027년 장기요양 수가 기준, 등급별 한 달 비용">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--main:#c2481f;--deep:#8f2f10;--tint:#fdf1ec;--ink:#231a16;--sub:#5b504b;--line:#ddd8d5;--fill:#e9e5e3;--over:#8c1024;--shade:0 10px 28px rgba(60,25,10,.18)}
+*,::before,::after{box-sizing:border-box}
+*{margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+body{background:#fff;color:var(--ink);font:18px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.015em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;letter-spacing:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #2b6fd6;outline-offset:2px}
+
+.hero{position:relative;height:340px;background:#5b3a22 url(hero.jpg) 71% 0/auto 285px no-repeat;color:#fff}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(50,26,12,.12) 25%,#4a2a17 80%)}
+.hero div{position:absolute;z-index:1;left:20px;right:20px;bottom:56px}
+.hero p{font-size:17px;font-weight:600}
+h1{font-size:30px;font-weight:800;line-height:1.25;letter-spacing:-.035em}
+.hero small{position:absolute;z-index:1;top:10px;right:12px;font-size:13px;line-height:1;padding:5px 8px;border-radius:4px;background:rgba(40,22,12,.6)}
+
+main{max-width:1080px;margin:0 auto;padding:0 20px 56px}
+.total{position:sticky;top:0;z-index:3;margin-top:-36px;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:14px;background:var(--main);color:#fff;box-shadow:var(--shade)}
+.total{gap:12px}
+.total .long{font-size:31px}
+.total span{font-size:17px;font-weight:600;line-height:1.35}
+.total span small{display:block;font-size:15px;font-weight:400}
+output{font-size:36px;font-weight:800;line-height:1.15;letter-spacing:-.04em;white-space:nowrap}
+output small{font-size:22px;margin-left:2px}
+
+.f{padding-top:34px}
+.f>b,h2{display:block;font-size:21px;font-weight:700;letter-spacing:-.03em}
+.f>b{margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opts button,.days{border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.opts button{min-height:56px;padding:8px 4px;font-weight:500;line-height:1.3;transition:background .12s,border-color .12s}
+.opts button:hover{border-color:#a99f99}
+.opts small{display:block;font-size:16px;font-weight:400;color:var(--sub)}
+.opts.four{grid-template-columns:repeat(4,1fr)}
+.opts.list{grid-template-columns:1fr}
+.opts.list button{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;padding:10px 16px;text-align:left}
+.opts.list button::before{content:"";width:22px;height:22px;border:2px solid #a99f99;border-radius:50%}
+.opts.list b{font-size:20px;font-weight:700}
+.opts [aria-pressed=true]{background:var(--tint);border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);color:var(--deep);font-weight:700}
+.opts [aria-pressed=true] small{color:var(--deep)}
+.opts.list [aria-pressed=true]::before{border:7px solid var(--main);background:#fff}
+.days{display:grid;grid-template-columns:68px 1fr 68px;margin-top:8px;overflow:hidden}
+.days button{height:56px;border:0;background:none;color:var(--main)}
+.days svg{width:24px;height:24px;vertical-align:middle;stroke-width:2.5}
+.days label{display:flex;justify-content:center;align-items:center;font-weight:600}
+.days input{width:2.3ch;height:56px;border:0;background:none;font-size:24px;font-weight:800;text-align:right;appearance:textfield;-moz-appearance:textfield}
+.days input::-webkit-inner-spin-button{-webkit-appearance:none}
+.note{font-size:16px;color:var(--sub);padding-top:10px}
+.note a{color:var(--deep);font-weight:700;white-space:nowrap}
+
+.bill{margin-top:44px;padding:24px 20px 20px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #ece7e4,var(--shade)}
+.bar{display:flex;gap:2px;height:10px;margin:8px 0;border-radius:5px;overflow:hidden;background:#ddd6d2}
+.bar i{background:#6b4a38;transition:width .2s}
+.bar i+i{background:var(--over);flex:1}
+dl{margin-top:8px}
+dl div{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:14px 0}
+dl div+div{border-top:1px solid #ece7e4}
+dt{font-weight:500}
+dd{font-weight:700}
+dl small{grid-column:1/-1;font-size:16px;color:var(--sub)}
+.red,.red small{color:var(--over)}
+dl .sum{border-top:2px solid var(--ink);padding-bottom:4px}
+.sum dt{font-weight:700}
+.sum dd{font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.03em;color:var(--main)}
+dl .nhis{border:0;padding:0 0 18px;font-size:16px;color:var(--sub)}
+.nhis dt,.nhis dd{font-weight:400}
+.cap{margin-bottom:6px;padding:14px 16px;border-radius:10px;background:#f6f3f1;font-size:16px}
+.cap p{display:flex;justify-content:space-between}
+.cap b{font-weight:600}
+.cap span{color:var(--sub)}
+.cap.red span{color:var(--over);font-weight:600}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.call{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:10px;background:var(--main);color:#fff;font-weight:700;text-decoration:none}
+.kakao{background:#fee500!important;color:#1f1a17!important}
+.call svg{width:22px;height:22px}
+
+.rates{padding-top:12px}
+.basis{margin-top:20px;font-size:16px;color:var(--sub)}
+.basis summary{cursor:pointer;padding:10px 0;color:var(--ink);font-weight:600}
+.basis li{margin:6px 0 0 20px}
+.basis p{margin-top:10px}
+
+footer{background:#4a2a17;color:#fff}
+footer>div{max-width:1080px;margin:0 auto;padding:36px 20px 44px;display:grid;gap:14px}
+footer h2{margin-bottom:4px}
+footer a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:16px 18px;border-radius:12px;background:#fff;color:var(--ink);text-decoration:none}
+footer a b{font-size:19px}
+footer a strong{display:flex;align-items:center;gap:8px;color:var(--main);font-size:19px;white-space:nowrap}
+footer a svg{width:20px;height:20px}
+footer .tel{grid-template-columns:1fr}
+footer .tel strong{order:1;margin-top:6px}
+footer a small{grid-column:1/-1;font-size:16px;color:var(--sub)}
+
+@media(min-width:800px){
+  .hero{height:430px;background-size:cover;background-position:50% 22%}
+  .hero::after{background:linear-gradient(90deg,rgba(50,26,12,.72),rgba(50,26,12,0) 58%)}
+  .hero div{left:max(20px,calc(50% - 520px));right:auto;bottom:130px}
+  .hero p{font-size:20px}
+  h1{font-size:50px}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 410px;column-gap:56px;grid-template-rows:auto 1fr;padding-bottom:72px}
+  form{grid-column:1;grid-row:1/3;padding-top:12px}
+  .total{grid-column:2;grid-row:1;position:relative;margin-top:-64px;padding:24px;border-radius:16px 16px 0 0;box-shadow:none}
+  output,.total .long{font-size:44px}
+  .bill{grid-column:2;grid-row:2;align-self:start;margin-top:0;padding:24px;border-radius:0 0 16px 16px}
+  .rates{grid-column:1/-1}
+  footer>div{grid-template-columns:1fr 1fr;gap:16px}
+  footer h2{grid-column:1/-1}
+  footer .tel{grid-template-columns:1fr auto}
+  footer .tel strong{order:0;margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div><p>생생어르신복지센터</p><h1>2027 주간보호<br>한 달 비용 계산기</h1></div>
+  <small>AI 연출 이미지</small>
+</header>
+<main>
+
+  <div class="total"><span>한 달 예상 비용<small>실제와 다를 수 있습니다</small></span><output id="total" aria-live="polite">—</output></div>
+
+  <form onsubmit="return false">
+    <div class="f"><b>장기요양등급</b>
+      <div class="opts" id="grade" role="group" aria-label="장기요양등급">
+        <button>1등급</button><button>2등급</button><button>3등급</button>
+        <button>4등급</button><button aria-pressed="true">5등급</button><button>인지지원</button>
+      </div>
+    </div>
+    <div class="f"><b>이용 횟수</b>
+      <div class="opts four" id="week" role="group" aria-label="일주일 이용 횟수">
+        <button data-v="8">주 2일</button><button data-v="12">주 3일</button><button data-v="16">주 4일</button><button data-v="20">주 5일</button>
+      </div>
+      <div class="days">
+        <button id="minus" type="button" aria-label="하루 빼기"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <label>한 달&nbsp;<input id="days" type="number" autocomplete="off" value="20" min="1" max="31" step="1" inputmode="numeric" aria-label="한 달 이용일수">일</label>
+        <button id="plus" type="button" aria-label="하루 더하기"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+      <p class="note">한 달을 4주로 계산합니다.</p>
+    </div>
+    <div class="f"><b>하루 이용시간</b>
+      <div class="opts" id="hours" role="group" aria-label="하루 이용시간">
+        <button>3~6시간</button><button>6~8시간</button><button aria-pressed="true">8~10시간</button>
+        <button>10~13시간</button><button>13시간 초과</button>
+      </div>
+    </div>
+    <div class="f"><b>본인부담률</b>
+      <div class="opts list" id="rate" role="group" aria-label="본인부담률">
+        <button data-v="15" aria-pressed="true"><span>일반</span><b>15%</b></button>
+        <button data-v="9"><span>건강보험료 하위 25~50%</span><b>9%</b></button>
+        <button data-v="6"><span>건강보험료 하위 25%,<br>의료급여·차상위</span><b>6%</b></button>
+        <button data-v="0"><span>기초생활수급자</span><b>0%</b></button>
+      </div>
+      <p class="note">9%·6%는 재산 기준도 함께 적용됩니다.<br>국민건강보험공단(<a href="tel:15771000">1577-1000</a>)에서 안내합니다.</p>
+    </div>
+    <div class="f"><b>식사·간식</b>
+      <div class="opts" id="plan" role="group" aria-label="식사·간식, 여러 개 선택 가능">
+        <button type="button" data-v="3500" aria-pressed="true"><span>점심</span><small>3,500원</small></button>
+        <button type="button" data-v="3500" aria-pressed="false"><span>저녁</span><small>3,500원</small></button>
+        <button type="button" data-v="1000" aria-pressed="true"><span>간식</span><small>1,000원</small></button>
+      </div>
+      <p class="note">2026년 하루 금액이며, 2027년에 달라질 수 있습니다.<br>여러 개를 선택할 수 있습니다.</p>
+    </div>
+  </form>
+
+  <section class="bill" id="bill">
+    <h2>예상 내역</h2>
+    <dl>
+      <div><dt>장기요양 본인부담금</dt><dd id="share"></dd><small id="shareNote"></small></div>
+      <div class="red" id="overRow"><dt>월 한도 초과분</dt><dd id="over"></dd><small>전액 본인부담</small></div>
+      <div id="foodRow"><dt id="foodName"></dt><dd id="food"></dd><small id="foodNote"></small></div>
+      <div class="sum"><dt>합계</dt><dd id="mine"></dd></div>
+      <div class="nhis"><dt>공단 부담금</dt><dd id="nhis"></dd></div>
+    </dl>
+    <div class="cap">
+      <p><b>월 한도액</b><b id="limit"></b></p>
+      <div class="bar" aria-hidden="true"><i id="barUse"></i><i id="barOver"></i></div>
+      <p><span>이용 금액</span><span id="used"></span></p>
+    </div>
+    <p class="note">2027년 수가로 계산한 참고 금액입니다.<br>정확한 비용은 상담 시 안내해 드립니다.</p>
+    <div class="ask"><a class="call" href="#consult"><svg viewBox="0 0 24 24"><path d="M6.5 3H4a1 1 0 0 0-1 1c0 9.4 7.600 17 17 17a1 1 0 0 0 1-1v-3.500l-5-2-2 2.500a13 13 0 0 1-6.500-6.500L10 8.500z"/></svg>전화 상담</a><a class="call kakao" href="https://open.kakao.com/o/sVG2KkEc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 3.500C6.500 3.500 2 7 2 11.300c0 2.800 1.900 5.200 4.700 6.600l-.9 3.500c-.1.400.300.700.600.500l4.200-2.800c.500 0 .9.100 1.400.100 5.500 0 10-3.500 10-7.900S17.500 3.500 12 3.500z"/></svg>카톡 상담</a></div>
+  </section>
+
+  <section class="rates">
+    <details class="basis">
+      <summary>계산 기준</summary>
+      <ul>
+        <li>하루 수가 × 이용일수 중 월 한도 안의 금액에 본인부담률을 곱합니다.</li>
+        <li>한도 초과분, 식사·간식비는 전액 본인이 부담합니다.</li>
+        <li>다른 재가급여를 함께 이용하면 월 한도를 나눠 씁니다.</li>
+        <li>월 한도 추가 인정, 공휴일·야간 가산은 반영하지 않았습니다.</li>
+      </ul>
+      <p>출처: 보건복지부, 2027년 장기요양 수가 및 월 한도액 (2026.10.30 장기요양위원회 의결)</p>
+    </details>
+  </section>
+</main>
+<footer id="consult"><div>
+  <h2>이용 상담</h2>
+  <a class="tel" href="tel:0314396955"><b>생생어르신복지센터</b><strong><svg viewBox="0 0 24 24"><path d="M6.5 3H4a1 1 0 0 0-1 1c0 9.4 7.600 17 17 17a1 1 0 0 0 1-1v-3.500l-5-2-2 2.500a13 13 0 0 1-6.500-6.500L10 8.500z"/></svg>031-439-6955</strong><small>안산시 단원구 원포공원1로 35, 3층</small></a>
+  <a class="kakao" href="https://open.kakao.com/o/sVG2KkEc" target="_blank" rel="noopener"><b>카톡 상담</b><strong style="color:inherit"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 3.500C6.500 3.500 2 7 2 11.300c0 2.800 1.900 5.200 4.700 6.600l-.9 3.500c-.1.400.300.700.600.500l4.200-2.800c.500 0 .9.100 1.400.100 5.500 0 10-3.500 10-7.900S17.500 3.500 12 3.500z"/></svg>채팅하기</strong></a>
+</div></footer>
+
+<script>
+const PRICE = [ // [시간구간][등급] 2027 주야간보호 수가
+  [43300,40090,37000,35320,33640,33640],
+  [58040,53760,49630,47930,46230,46230],
+  [72190,66870,61750,60060,58350,58350],
+  [79530,73670,68070,66350,64660,58350],
+  [85280,79000,72990,71290,69610,58350]
+];
+const LIMIT = [2891400,2682300,1586300,1462000,1254900,700200];
+
+const $ = id => document.getElementById(id);
+const num = n => n.toLocaleString('ko-KR');
+const won = n => num(n) + '원';
+const picked = id => [...$(id).children].findIndex(b => b.getAttribute('aria-pressed') === 'true');
+const pickedVal = id => Number($(id).children[picked(id)].dataset.v);
+
+function estimate(g, h, n, r, m){
+  const gross = PRICE[h][g] * n;
+  const over = Math.max(0, gross - LIMIT[g]);
+  const share = Math.round((gross - over) * r / 100);
+  const food = m * n;
+  return {gross, over, share, food, nhis: gross - over - share, total: share + food + over};
+}
+
+function recalc(){
+  const g = picked('grade'), h = picked('hours'), r = pickedVal('rate'), foods = [...$('plan').children].filter(b => b.getAttribute('aria-pressed') === 'true'), m = foods.reduce((t, b) => t + Number(b.dataset.v), 0);
+  const n = $('days').valueAsNumber;
+  [...$('week').children].forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === n)));
+  const ok = Number.isInteger(n) && n >= 1 && n <= 31;
+  $('bill').hidden = !ok;
+  if (!ok){ $('total').textContent = '—'; return; }
+  const a = estimate(g, h, n, r, m);
+  $('total').innerHTML = num(a.total) + '<small>원</small>';
+  $('total').classList.toggle('long', a.total >= 1e6);
+  $('mine').textContent = won(a.total);
+  $('nhis').textContent = won(a.nhis);
+  $('barUse').style.width = Math.min(a.gross, LIMIT[g]) / Math.max(a.gross, LIMIT[g]) * 100 + '%';
+  $('barOver').hidden = !a.over;
+  $('share').textContent = won(a.share);
+  $('shareNote').textContent = a.over ? `한도액 ${won(LIMIT[g])} × ${r}%` : `${won(PRICE[h][g])} × ${n}일 × ${r}%`;
+  $('over').textContent = won(a.over);
+  $('overRow').hidden = !a.over;
+  $('food').textContent = won(a.food);
+  $('foodNote').textContent = `${foods.length > 1 ? '(' + foods.map(b => won(+b.dataset.v)).join(' + ') + ')' : won(m)} × ${n}일`;
+  $('foodName').textContent = foods.map(b => b.firstChild.textContent).join('·');
+  $('foodRow').hidden = !m;
+  $('limit').textContent = won(LIMIT[g]);
+  $('used').textContent = won(a.gross);
+  $('used').closest('.cap').classList.toggle('red', !!a.over);
+}
+
+['grade','hours','rate'].forEach(id => {
+  const all = [...$(id).children];
+  all.forEach(btn => {
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') === 'true'));
+    btn.onclick = () => { all.forEach(x => x.setAttribute('aria-pressed', String(x === btn))); recalc(); };
+  });
+});
+[...$('plan').children].forEach(b => b.onclick = () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); recalc(); });
+const step = d => { $('days').value = Math.min(31, Math.max(1, ($('days').valueAsNumber || 0) + d)); recalc(); };
+$('minus').onclick = () => step(-1);
+$('plus').onclick = () => step(1);
+$('days').oninput = recalc;
+[...$('week').children].forEach(b => { b.type = 'button'; b.onclick = () => { $('days').value = b.dataset.v; recalc(); }; });
+recalc();
+</script>
+</body>
+</html>
