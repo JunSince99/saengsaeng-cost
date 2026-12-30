@@ -46,6 +46,7 @@ output small{font-size:19px;font-weight:600;margin-left:2px}
 .f>b,h2{display:block;font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.04em}
 .f>b{margin-bottom:14px}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#plan{grid-template-columns:repeat(2,1fr)}
 .opts.four{grid-template-columns:repeat(4,1fr)}
 .opts button,.days{border:1px solid var(--edge);border-radius:2px;background:#fff}
 .opts button{min-height:56px;padding:8px 4px;font-weight:500;line-height:1.35;transition:background .12s,border-color .12s}
@@ -192,11 +193,10 @@ footer .kakao,footer .kakao:hover{background:none;color:#fff;box-shadow:inset 0 
     </div>
     <div class="f"><b>식사·간식</b>
       <div class="opts" id="plan" role="group" aria-label="식사·간식, 여러 개 선택 가능">
-        <button type="button" data-v="3500" aria-pressed="true"><span>점심</span><small>3,500원</small></button>
-        <button type="button" data-v="3500" aria-pressed="false"><span>저녁</span><small>3,500원</small></button>
-        <button type="button" data-v="1000" aria-pressed="true"><span>간식</span><small>1,000원</small></button>
+        <button type="button" data-v="4500" data-n="점심·간식" aria-pressed="true"><span>점심·간식</span><small>4,500원</small></button>
+        <button type="button" data-v="3500" data-n="저녁" aria-pressed="false"><span>저녁 추가</span><small>3,500원</small></button>
       </div>
-      <p class="note">하루 금액이며, 여러 개를 선택할 수 있습니다.</p>
+      <p class="note">하루 금액입니다.</p>
     </div>
   </form>
 
@@ -283,7 +283,7 @@ function recalc(){
   $('overRow').hidden = !a.over;
   $('food').textContent = won(a.food);
   $('foodNote').textContent = `${foods.length > 1 ? '(' + foods.map(b => won(+b.dataset.v)).join(' + ') + ')' : won(m)} × ${n}일`;
-  $('foodName').textContent = foods.map(b => b.firstChild.textContent).join('·');
+  $('foodName').textContent = foods.map(b => b.dataset.n).join('·');
   $('foodRow').hidden = !m;
   $('limit').textContent = won(LIMIT[g]);
   $('used').textContent = won(a.gross);
