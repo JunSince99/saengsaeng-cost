@@ -22,7 +22,7 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}
 th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right}
 th{color:var(--sub);font-size:15px;font-weight:500}th:first-child,td:first-child{padding-left:0;text-align:left}
 tr.sum td{font-weight:700}
-@media(max-width:480px){table{font-size:15px}th{font-size:13px}th,td{padding:11px 4px}}
+@media(max-width:480px){table{font-size:14px}th{font-size:13px}th,td{padding:11px 2px}}
 .note{margin-top:28px;color:var(--sub);font-size:15px}
 </style>
 </head>
@@ -34,12 +34,12 @@ tr.sum td{font-weight:700}
   <div class="range" id="range"><button data-d="7">7일</button><button data-d="30" aria-pressed="true">30일</button><button data-d="365">1년</button></div>
   <h2>들어온 경로별</h2><div class="scroll"><table id="bySource"></table></div>
   <h2>날짜별</h2><div class="scroll"><table id="byDay"></table></div>
-  <p class="note">사람 수가 아니라 페이지를 연 횟수입니다. 같은 사람이 다시 열면 또 셉니다.<br>계산·전화·카톡은 한 번 열었을 때 각각 한 번만 셉니다. 상담 비율은 전화나 카톡을 누른 비율입니다.<br>번호를 보고 직접 건 전화는 잡히지 않습니다.</p>
+  <p class="note">방문자는 같은 브라우저를 하루에 한 번만 센 수입니다. 여러 날의 합계에서는 다른 날 다시 온 사람을 또 셉니다.<br>휴대폰과 PC를 함께 쓰거나 방문 기록을 지우면 다른 방문자로 셉니다.<br>열어봄은 페이지를 연 횟수입니다. 같은 사람이 다시 열면 또 셉니다.<br>계산·전화·카톡은 한 번 열었을 때 각각 한 번만 셉니다. 상담 비율은 전화나 카톡을 누른 비율입니다.<br>번호를 보고 직접 건 전화는 잡히지 않습니다.</p>
 </div>
 <script>
 const $ = id => document.getElementById(id);
 const NAMES = {blog: '네이버 블로그', search: '검색', etc: '다른 사이트', none: '알 수 없음'};
-const SHOWN = ['open', 'use', 'tel', 'kakao'], EVENTS = [...SHOWN, 'ask'];
+const SHOWN = ['visit', 'open', 'use', 'tel', 'kakao'], EVENTS = [...SHOWN, 'ask'];
 let rows = [], days = 30;
 
 function table(el, first, groups){
@@ -49,7 +49,7 @@ function table(el, first, groups){
   const sum = {};
   Object.values(groups).forEach(c => EVENTS.forEach(e => sum[e] = (sum[e] || 0) + (c[e] || 0)));
   const total = line('td', ['합계', ...nums(sum)]); total.className = 'sum';
-  el.replaceChildren(line('th', [first, '열어봄', '계산', '전화', '카톡', '상담 비율']), total, ...Object.entries(groups).map(([k, c]) => line('td', [k, ...nums(c)])));
+  el.replaceChildren(line('th', [first, '방문자', '열어봄', '계산', '전화', '카톡', '상담 비율']), total, ...Object.entries(groups).map(([k, c]) => line('td', [k, ...nums(c)])));
 }
 function draw(){
   const from = new Date(Date.now() + 9 * 3600e3 - (days - 1) * 864e5).toISOString().slice(0, 10);
