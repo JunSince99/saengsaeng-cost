@@ -98,9 +98,9 @@ dl small{grid-column:1/-1;font-size:16px;color:var(--sub)}
 .call{display:flex;justify-content:center;align-items:center;gap:9px;min-height:56px;padding:0 12px;border-radius:10px;background:var(--main);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
 .call:hover{background:var(--deep)}
 .call svg{width:22px;height:22px;flex:none}
-/* 카카오톡 버튼은 카카오의 노란색을 씁니다 */
-.kakao{background:#fee500;color:#191919}
-.kakao:hover{background:#f5dc00}
+/* 카카오톡 버튼: 흰 바탕에 아이콘만 카카오의 노란색 */
+.kakao,.kakao:hover{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}
+.kakao svg{width:28px;height:28px;padding:5px;border-radius:8px;background:#fee500;color:#191919}
 
 .basis{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:16px;color:var(--sub)}
 .basis summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:62px;font-size:18px;color:var(--ink);font-weight:600}
