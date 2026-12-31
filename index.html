@@ -256,7 +256,7 @@ footer .logo{margin-bottom:14px;color:var(--ink)}
   <div><h2>이용 상담</h2><a class="num" href="tel:0314396955">031-439-6955</a></div>
   <div class="ask"><a class="call" href="tel:0314396955"><svg viewBox="0 0 24 24"><path d="M6.5 3H4a1 1 0 0 0-1 1c0 9.4 7.600 17 17 17a1 1 0 0 0 1-1v-3.500l-5-2-2 2.500a13 13 0 0 1-6.500-6.500L10 8.500z"/></svg><span class="mo">전화 상담</span><span class="pc">031-439-6955</span></a><a class="call kakao" href="https://open.kakao.com/o/sVG2KkEc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 3.500C6.500 3.500 2 7 2 11.300c0 2.800 1.900 5.200 4.700 6.600l-.9 3.500c-.1.400.300.700.600.500l4.200-2.800c.500 0 .9.100 1.400.100 5.500 0 10-3.500 10-7.900S17.500 3.500 12 3.500z"/></svg>카톡 상담</a></div>
 </div></div></section>
-<footer><div class="in"><div class="logo"><img src="logo.png" alt="" width="348" height="200">생생어르신복지센터</div><p>안산시 단원구 원포공원1로 35, 3층</p><p>방문·계산기 사용·상담 버튼 횟수를 익명으로 집계합니다. 선택한 내용과 개인정보는 저장하지 않습니다.</p></div></footer>
+<footer><div class="in"><div class="logo"><img src="logo.png" alt="" width="348" height="200">생생어르신복지센터</div><p>안산시 단원구 원포공원1로 35, 3층</p><p>방문·계산기 사용·상담 버튼 횟수를 익명으로 집계합니다. 선택한 내용과 개인정보는 저장하지 않으며, 같은 날 다시 온 방문을 가려내기 위해 방문 날짜만 이 브라우저에 남깁니다.</p></div></footer>
 
 <script>
 const PRICE = [ // [시간구간][등급] 2027 주야간보호 수가
@@ -332,6 +332,10 @@ if (!location.hostname.endsWith('github.io')){
   const sent = new Set();
   const count = name => { if (!sent.has(name)){ sent.add(name); navigator.sendBeacon('/api/count', source + '.' + name); } };
   count('open');
+  // 순 방문자: 마지막으로 센 날짜를 이 브라우저에만 남겨 하루에 한 번만 센다. 날짜는 서버로 보내지 않는다.
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  let seen = ''; try { seen = localStorage.getItem('visitDay'); localStorage.setItem('visitDay', today); } catch {}
+  if (seen !== today) count('visit');
   const form = document.querySelector('form');
   form.addEventListener('click', e => { if (e.target.closest('button')) count('use'); });
   form.addEventListener('input', () => count('use'));
