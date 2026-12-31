@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>계산기 이용 통계</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--main:#1e4585;--ink:#161d2a;--sub:#535b68;--line:#e3e5e9;--edge:#b4b8bf}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{max-width:880px;margin:0 auto;padding:36px 20px 72px;background:#fff;color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.018em;word-break:keep-all}
+h1{font-size:28px;letter-spacing:-.04em}h2{margin:44px 0 10px;font-size:20px}
+form,.range{display:flex;gap:8px;margin-top:20px}
+input,button{min-height:48px;padding:0 16px;border:1px solid var(--edge);border-radius:10px;background:#fff;color:inherit;font:inherit}
+input{flex:1;min-width:0;max-width:320px}button{cursor:pointer;font-weight:600}
+form button,button[aria-pressed=true]{border-color:var(--main);background:var(--main);color:#fff}
+#msg{margin-top:14px;color:var(--sub)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--sub);font-size:15px;font-weight:500}th:first-child,td:first-child{padding-left:0;text-align:left}
+tr.sum td{font-weight:700}
+@media(max-width:480px){table{font-size:15px}th{font-size:13px}th,td{padding:11px 4px}}
+.note{margin-top:28px;color:var(--sub);font-size:15px}
+</style>
+</head>
+<body>
+<h1>계산기 이용 통계</h1>
+<form id="login"><input id="key" type="password" autocomplete="current-password" aria-label="비밀번호" placeholder="비밀번호" required><button>보기</button></form>
+<p id="msg" role="status"></p>
+<div id="view" hidden>
+  <div class="range" id="range"><button data-d="7">7일</button><button data-d="30" aria-pressed="true">30일</button><button data-d="365">1년</button></div>
+  <h2>들어온 경로별</h2><div class="scroll"><table id="bySource"></table></div>
+  <h2>날짜별</h2><div class="scroll"><table id="byDay"></table></div>
+  <p class="note">사람 수가 아니라 페이지를 연 횟수입니다. 같은 사람이 다시 열면 또 셉니다.<br>계산·전화·카톡은 한 번 열었을 때 각각 한 번만 셉니다. 상담 비율은 전화나 카톡을 누른 비율입니다.<br>번호를 보고 직접 건 전화는 잡히지 않습니다.</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const NAMES = {blog: '네이버 블로그', search: '검색', etc: '다른 사이트', none: '알 수 없음'};
+const SHOWN = ['open', 'use', 'tel', 'kakao'], EVENTS = [...SHOWN, 'ask'];
+let rows = [], days = 30;
+
+function table(el, first, groups){
+  const cell = (tag, t) => Object.assign(document.createElement(tag), {textContent: t});
+  const line = (tag, list) => { const tr = document.createElement('tr'); list.forEach(t => tr.append(cell(tag, t))); return tr; };
+  const nums = c => [...SHOWN.map(e => (c[e] || 0).toLocaleString('ko-KR')), c.open ? Math.round((c.ask || 0) / c.open * 1000) / 10 + '%' : '—'];
+  const sum = {};
+  Object.values(groups).forEach(c => EVENTS.forEach(e => sum[e] = (sum[e] || 0) + (c[e] || 0)));
+  const total = line('td', ['합계', ...nums(sum)]); total.className = 'sum';
+  el.replaceChildren(line('th', [first, '열어봄', '계산', '전화', '카톡', '상담 비율']), total, ...Object.entries(groups).map(([k, c]) => line('td', [k, ...nums(c)])));
+}
+function draw(){
+  const from = new Date(Date.now() + 9 * 3600e3 - (days - 1) * 864e5).toISOString().slice(0, 10);
+  const bySource = Object.fromEntries(Object.values(NAMES).map(n => [n, {}])), byDay = {};
+  rows.filter(r => r.day >= from).forEach(r => {
+    const s = bySource[NAMES[r.source]], d = byDay[r.day] ??= {};
+    s[r.event] = (s[r.event] || 0) + r.n;
+    d[r.event] = (d[r.event] || 0) + r.n;
+  });
+  table($('bySource'), '경로', bySource);
+  table($('byDay'), '날짜', byDay);
+}
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  $('msg').textContent = '불러오는 중';
+  try {
+    const res = await fetch('/api/stats', {method: 'POST', body: $('key').value}), data = await res.json();
+    if (!res.ok){ $('msg').textContent = data.error; return; }
+    rows = data.rows;
+    $('msg').textContent = rows.length ? '' : '아직 기록이 없습니다.';
+    $('login').hidden = true; $('view').hidden = false; draw();
+  } catch { $('msg').textContent = '불러오지 못했습니다. 잠시 뒤 다시 해주세요.'; }
+};
+[...$('range').children].forEach(b => b.onclick = () => { days = +b.dataset.d; [...$('range').children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); });
+</script>
+</body>
+</html>

@@ -9,9 +9,9 @@
 <meta property="og:description" content="2027년 장기요양 수가 기준, 등급별 한 달 비용">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saengsaeng-cost.pages.dev/">
-<meta property="og:image" content="https://saengsaeng-cost.pages.dev/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://saengsaeng-cost.pages.dev/link.png">
+<meta property="og:image:width" content="300">
+<meta property="og:image:height" content="300">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* 센터 홈페이지와 같은 톤: 흰 바탕, 먹색 글자, 포인트 색 하나, 둥근 모서리와 옅은 그림자.
@@ -256,7 +256,7 @@ footer .logo{margin-bottom:14px;color:var(--ink)}
   <div><h2>이용 상담</h2><a class="num" href="tel:0314396955">031-439-6955</a></div>
   <div class="ask"><a class="call" href="tel:0314396955"><svg viewBox="0 0 24 24"><path d="M6.5 3H4a1 1 0 0 0-1 1c0 9.4 7.600 17 17 17a1 1 0 0 0 1-1v-3.500l-5-2-2 2.500a13 13 0 0 1-6.500-6.500L10 8.500z"/></svg><span class="mo">전화 상담</span><span class="pc">031-439-6955</span></a><a class="call kakao" href="https://open.kakao.com/o/sVG2KkEc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 3.500C6.500 3.500 2 7 2 11.300c0 2.800 1.900 5.200 4.700 6.600l-.9 3.500c-.1.400.300.700.600.500l4.200-2.800c.500 0 .9.100 1.400.100 5.500 0 10-3.500 10-7.900S17.500 3.500 12 3.500z"/></svg>카톡 상담</a></div>
 </div></div></section>
-<footer><div class="in"><div class="logo"><img src="logo.png" alt="" width="348" height="200">생생어르신복지센터</div><p>안산시 단원구 원포공원1로 35, 3층</p></div></footer>
+<footer><div class="in"><div class="logo"><img src="logo.png" alt="" width="348" height="200">생생어르신복지센터</div><p>안산시 단원구 원포공원1로 35, 3층</p><p>방문·계산기 사용·상담 버튼 횟수를 익명으로 집계합니다. 선택한 내용과 개인정보는 저장하지 않습니다.</p></div></footer>
 
 <script>
 const PRICE = [ // [시간구간][등급] 2027 주야간보호 수가
@@ -324,6 +324,23 @@ $('plus').onclick = () => step(1);
 $('days').oninput = recalc;
 [...$('week').children].forEach(b => { b.type = 'button'; b.onclick = () => { $('days').value = b.dataset.v; recalc(); }; });
 recalc();
+
+// 익명 횟수 집계: 유입 경로 종류와 행동 이름만 보낸다. 고른 값은 보내지 않는다.
+if (!location.hostname.endsWith('github.io')){
+  let host = ''; try { host = new URL(document.referrer).hostname; } catch {}
+  const source = !host || host === location.hostname ? 'none' : /(^|\.)blog\.naver\.com$/.test(host) ? 'blog' : /(^|\.)(search\.naver\.com|search\.daum\.net|bing\.com)$|(^|\.)google\./.test(host) ? 'search' : 'etc';
+  const sent = new Set();
+  const count = name => { if (!sent.has(name)){ sent.add(name); navigator.sendBeacon('/api/count', source + '.' + name); } };
+  count('open');
+  const form = document.querySelector('form');
+  form.addEventListener('click', e => { if (e.target.closest('button')) count('use'); });
+  form.addEventListener('input', () => count('use'));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    const way = a?.href === 'tel:0314396955' ? 'tel' : a?.classList.contains('kakao') ? 'kakao' : '';
+    if (way){ count(way); count('ask'); }
+  });
+}
 </script>
 </body>
 </html>
